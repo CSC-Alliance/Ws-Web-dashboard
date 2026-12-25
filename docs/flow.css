@@ -1,0 +1,99 @@
+/* One shared interface: amber for actions, cool markers for information, quiet surfaces behind the content. */
+:root{--panel:#171b1d;--bg:#101315;--raise:#1b2226;--line:#364045;--txt:#f4f3ea;--muted:#c2c5be;--dim:#a0adaf;--amber:#f3c47e;--mint:#8fd6c0;--blue:#a5c6f2;--pink:#eeb5a1;--ease:cubic-bezier(.2,.8,.2,1)}
+body{background:radial-gradient(ellipse at 79% -14%,#22434861,transparent 58%),radial-gradient(ellipse at 1% 4%,#54402b4c,transparent 43%),var(--bg)}
+.top{background:#14191bef;border-color:#303b3e}
+.mark{border:1px solid #786344;color:#f6ce91;background:#2c261e}
+.top button:not(.card):not(.stat){background:#242b2c}
+.top-tabs [aria-current=page]:after{background:#f4c48b}
+.wrap{max-width:1490px}
+.reader-track{height:2px;background:#33413e;position:absolute;bottom:-1px;left:0;right:0;pointer-events:none}
+#reader-progress{display:block;height:100%;background:linear-gradient(90deg,#a6cfc0,#f7c57e);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.journal{padding-bottom:14px}
+.journal-title{isolation:isolate;position:relative;overflow:hidden;display:grid;align-items:end;grid-template-columns:1fr auto;gap:22px;min-height:173px;margin:18px 0 16px;padding:26px 30px;
+ background:radial-gradient(ellipse at 75% 100%,#1c3c3c87,transparent 58%),linear-gradient(112deg,#30291e,#232820 42%,#19282b);
+ border:1px solid #55605a;border-radius:15px}
+.journal-stripe{position:absolute;inset:-40% 0 -40% 35%;z-index:-1;opacity:.28;mask-image:linear-gradient(90deg,transparent,#000 28%,#000 87%,transparent);
+ background:repeating-radial-gradient(ellipse at 73% 44%,transparent 0 15px,#d9d9a339 16px 17px),repeating-linear-gradient(103deg,transparent 0 31px,#72887d61 32px 33px);transform:rotate(-8deg) scale(1.2)}
+.journal-copy h1{font-size:clamp(40px,6vw,83px);letter-spacing:-.09em;line-height:1;margin:5px 0 9px}
+.journal-copy h1 span{color:#f4c98b;font-size:.63em;margin-left:.14em}
+.journal-copy p{font:600 12px Consolas,"Segoe UI",sans-serif;color:#e6c497;letter-spacing:.065em}
+.journal-count{display:grid;text-align:right;gap:1px;color:var(--amber);padding-right:1px}
+.journal-count strong{font:650 clamp(32px,6vw,79px)/.94 Consolas,monospace;letter-spacing:-.1em;color:#ffe1b1}
+.journal-count span{font-size:11px;letter-spacing:.15em;color:#d2c2a9}
+.journal-count small{font:500 11px Consolas,"Segoe UI",sans-serif;color:#adc4be;letter-spacing:.02em}
+.journal-layout{display:grid;grid-template-columns:214px minmax(0,1fr);align-items:start;gap:22px}
+.journal-rail{position:sticky;top:76px;min-width:0;padding:13px 11px 11px;border:1px solid #3c494b;background:linear-gradient(155deg,#242d2b,#192023);border-radius:11px}
+.rail-heading{display:flex;gap:5px;align-items:center;justify-content:space-between;margin:0 2px 8px}
+#read-date{color:#e6d1aa;font:600 11px Consolas,monospace}
+.journal-months{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-bottom:10px}
+.journal-months button.rail-month{padding:4px 0;background:#21292a;border-color:#3c4a49;font-size:11px;white-space:nowrap}
+.journal-months button[aria-pressed=true],.journal-days button[aria-pressed=true]{background:#443b26;border-color:#a88c5b;color:#fff1c9}
+.journal-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;padding-top:5px;border-top:1px solid #3a4845}
+.rail-week{color:var(--dim);text-align:center;font-size:9px}
+.journal-days button.rail-day{padding:2px 0;border-radius:4px;font:550 10px/1.42 Consolas,monospace;background:#21282a;border-color:#384648}
+.journal-days button:hover:not([aria-pressed=true]){color:#fff;background:#34423c;border-color:#638176}
+#latest{margin-top:10px;width:100%;font-size:11px}
+.journal-toolbar{display:flex;align-items:end;justify-content:space-between;gap:13px;padding:2px 0 8px;border-bottom:1px solid #465050}
+.journal-toolbar h2{font-size:clamp(21px,2.6vw,29px);margin:0;letter-spacing:-.025em}
+.journal-result{font-size:11px;color:var(--dim);margin:3px 0 0}
+.journal-search{flex:0 1 300px;background:#1a2222;border-color:#495654}
+.journal-search input::placeholder{color:#bac3bb}
+.date-note{font-size:11px;color:#b2bfbb;margin:8px 0 9px}
+.flow-group{position:relative;display:grid;grid-template-columns:82px minmax(0,1fr);gap:12px;padding:10px 0 12px}
+.flow-group:before{position:absolute;content:"";left:7px;top:0;bottom:0;width:1px;background:linear-gradient(#435b54,#64807525)}
+.flow-date{position:relative;display:flex;align-items:start;gap:9px;padding:6px 0 0 3px}
+.flow-pin{position:relative;z-index:1;width:9px;height:9px;border:2px solid #131b1b;flex:none;margin-top:8px;border-radius:50%;background:#f6c983;box-shadow:0 0 0 1px #b89a58c9,0 0 18px #d9af766e}
+.flow-date-stack{display:grid;gap:1px}
+.flow-day-number{font:650 29px/1 Consolas,monospace;color:#f8d29a;letter-spacing:-.06em}
+.flow-date-stack small{font:525 10px Consolas,monospace;color:#b7c3c0}
+.flow-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(225px,100%),1fr));gap:7px;align-items:stretch}
+.flow-entry{position:relative;display:grid;align-content:start;gap:5px;padding:9px 11px 10px;min-height:66px;border:1px solid #3d4a47;border-radius:8px;background:linear-gradient(131deg,#27312d,#202725);overflow-wrap:anywhere;--accent:#e2bc76}
+.flow-entry h3{color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.015em}
+.flow-entry p{font-size:13px;line-height:1.5;color:#ecece2}
+.flow-entry.mint{--accent:#91ddc4;background:linear-gradient(130deg,#223530,#1e2a28)}
+.flow-entry.blue{--accent:#aacff7;background:linear-gradient(130deg,#283442,#232c34)}
+.flow-entry.violet{--accent:#dec1e8;background:linear-gradient(130deg,#342d3a,#2a2630)}
+.flow-entry.amber{--accent:#f3cb94;background:linear-gradient(130deg,#362e22,#2c2922)}
+.flow-entry:after{content:"";pointer-events:none;position:absolute;top:1px;bottom:1px;left:1px;width:2px;background:var(--accent);border-radius:4px;opacity:.62}
+.flow-entry:hover{transform:translateY(-2px);border-color:#a2926c;box-shadow:0 8px 18px #10131369}
+.flow-end{text-align:center;color:#b6c7bd;padding:12px 0;font-size:11px}
+#sentinel{height:4px}
+.flow-surface .footer{margin-top:7px}
+body:not(.flow-surface) .hero{background:radial-gradient(ellipse at 74% -34%,#677a665c,transparent 69%),linear-gradient(117deg,#2f2a1f,#24322a 63%,#1e3031);border-color:#526053}
+body:not(.flow-surface) .pulse{background:linear-gradient(130deg,#2a3027,#222b29);border-color:#445350}
+body:not(.flow-surface) .lane{background:#1a2222;border-color:#3c4a46}
+body:not(.flow-surface) .card{background:linear-gradient(135deg,#2b352c,#252d28);border-color:#4a574b}
+body:not(.flow-surface) .card[data-category=tool]{background:linear-gradient(135deg,#263339,#222d31);border-color:#43575d}
+body:not(.flow-surface) .card[data-category=infra]{background:linear-gradient(135deg,#263a34,#202e2a);border-color:#435d52}
+body:not(.flow-surface) .card[data-category=knowledge]{background:linear-gradient(135deg,#37302e,#2c2829);border-color:#60524d}
+body:not(.flow-surface) .card:hover,body:not(.flow-surface) .card.chosen{border-color:#bda476;background:#343b2d;box-shadow:0 10px 18px #09110d57;transform:translateY(-2px)}
+.work-banner{background:radial-gradient(ellipse at 80% -15%,#59797655,transparent 65%),linear-gradient(111deg,#343124,#24322b);border-color:#536454}
+.work-counts .work-count,.work-filters,.work-edit,#inspector{background:#202a28;border-color:#46564e}
+.queue-row button.work-row{background:#252e29}
+#inspector .dialog-head,#inspector .dialog-actions{background:#202a28ee}
+.work-row-text strong{color:#f1f0e5}.work-row-text small{color:#b9cbbf}
+@media(max-width:1100px){.journal-layout{grid-template-columns:190px minmax(0,1fr);gap:15px}.flow-group{grid-template-columns:73px minmax(0,1fr);gap:8px}}
+@media(max-width:760px){.wrap{width:calc(100% - 24px)}.journal-title{min-height:0;margin-top:9px;padding:15px;gap:6px}.journal-layout{grid-template-columns:1fr;gap:8px}.journal-rail{position:relative;top:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:5px 12px;padding:8px}.rail-heading{grid-column:1;grid-row:1;margin:0}.journal-months{grid-column:1;grid-row:2;margin:0;align-self:start}.journal-days{grid-column:2;grid-row:1/span 3;padding:0;border:0}.rail-week{display:none}#latest{grid-column:1;grid-row:3;align-self:end;margin-top:0}.flow-group{grid-template-columns:55px minmax(0,1fr);gap:6px}.flow-day-number{font-size:21px}.flow-date{gap:5px}.flow-date-stack small{font-size:8px}.flow-entry{padding:6px 8px}.flow-entry p{font-size:12px}.journal-toolbar{gap:5px}.journal-search{flex-basis:175px}}
+@media(prefers-reduced-motion:no-preference){
+ .flow-entry,.card,.work-row,.work-quick,.route-link,.rail-month,.rail-day,.stat,.top-tabs a,.top-tabs button{transition:transform .24s var(--ease),background-color .23s var(--ease),border-color .23s var(--ease),color .2s var(--ease),box-shadow .24s var(--ease)}
+ .motion-ready .flow-entry:not(.in-view){opacity:0;transform:translateY(13px)}
+ .motion-ready .flow-entry.in-view{animation:feed-rise .44s var(--ease) backwards}
+ .flow-cards .flow-entry:nth-child(3n+2){animation-delay:.036s}
+ .flow-cards .flow-entry:nth-child(3n+3){animation-delay:.07s}
+ .flow-entry:active,.card:active,.queue-row button:active,.rail-day:active{transform:translateY(1px) scale(.99)}
+ .journal-title{animation:feed-rise .45s var(--ease) both}
+ .journal-stripe{animation:field-shift 1.6s var(--ease) both}
+ .queue-row:hover .work-quick{background:#3b452f;border-color:#6e8057}
+}
+@keyframes feed-rise{0%{opacity:0;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes field-shift{0%{opacity:0;transform:rotate(-12deg) scale(1.12) translateX(16px)}100%{opacity:.28;transform:rotate(-8deg) scale(1.2)}}
+@media(prefers-reduced-motion:reduce){.motion-ready .flow-entry:not(.in-view){opacity:1;transform:none}}
+
+/* Daily streams normally contain six or seven items. Distribute their widths without orphan rows. */
+@media(min-width:1150px){
+ .flow-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .flow-cards:has(> :nth-child(7):last-child){grid-template-columns:repeat(12,minmax(0,1fr))}
+ .flow-cards:has(> :nth-child(7):last-child)>.flow-entry{grid-column:span 4}
+ .flow-cards:has(> :nth-child(7):last-child)>.flow-entry:nth-child(-n+4){grid-column:span 3}
+}
+@media(min-width:761px) and (max-width:1149px){.flow-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.flow-entry:last-child:nth-child(odd){grid-column:1/-1}}

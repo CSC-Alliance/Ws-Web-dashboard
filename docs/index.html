@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><link rel="icon" href="./ws-logo.png" type="image/png">
+<meta name="description" content="WS 系列开发项目总览、状态、任务与依赖关系。">
+<title>WS 系列项目工作台</title>
+<link rel="stylesheet" href="./styles.css"><link rel="stylesheet" href="./experience.css"><link rel="stylesheet" href="./flow.css"><link rel="stylesheet" href="./studio.css"><link rel="stylesheet" href="./edition.css"><link rel="stylesheet" href="./sector.css">
+<script type="module" src="./app.mjs"></script>
+</head>
+<body class="studio sector-edition" data-route="projects">
+<a class="skip" href="#main">跳到项目内容</a>
+<aside class="side-spine" aria-label="工作空间">
+ <a class="spine-brand" href="./"><img class="ws-brand-logo" src="./ws-logo.png" width="36" height="36" alt=""><div><b>Admin / Roc</b><small>项目看板</small></div></a>
+ <div class="spine-label">工作空间</div>
+ <nav class="spine-nav" aria-label="主导航"><button id="nav-projects" aria-current="page" type="button"><span class="nav-glyph" aria-hidden="true">▦</span><span>项目总览</span></button><button id="nav-work" hidden type="button"><span class="nav-glyph" aria-hidden="true">⌑</span><span>工作台账</span><i id="work-dot"></i></button><a href="./progress.html"><span class="nav-glyph" aria-hidden="true">◷</span><span>开发进程</span></a></nav>
+ <section id="engineering-stats" class="engineering-stats" aria-labelledby="eng-label">
+  <div class="spine-label"><span id="eng-label">累计研发成果</span><span id="eng-scope"></span></div>
+  <div id="eng-metrics" class="eng-metrics" aria-live="polite"><span class="eng-note">正在读取研发记录</span></div>
+  <details id="eng-method"><summary>统计口径</summary><ul id="eng-definitions"></ul></details>
+ </section>
+ <section class="project-index" aria-label="项目导航">
+  <div class="spine-label"><span>项目导航</span><span id="spine-count"></span></div>
+  <label class="spine-search"><span aria-hidden="true">⌕</span><input id="spine-query" type="search" placeholder="查找项目" aria-label="在左栏查找项目"></label>
+  <div id="spine-projects"></div>
+ </section>
+
+ <div class="spine-footer"><span aria-hidden="true"></span><div><b>WS 系列</b><small>项目协作空间</small></div></div>
+</aside><header class="top studio-bar"><div class="wrap nav">
+ <div class="bar-crumb"><span>工作空间</span><b id="bar-title">项目总览</b></div>
+ <div class="nav-actions"><span id="mode" class="mode">正在载入</span><button id="jump" class="jump" aria-label="快速跳转"><span>快速跳转</span><kbd>Ctrl K</kbd></button><button id="export" class="export" hidden title="导出项目资料">导出</button><button id="add-project" class="primary" hidden>＋ 新项目</button></div>
+</div></header>
+<main class="wrap" id="main">
+ <div id="projects-page"><div class="overview">
+ <section class="hero" aria-labelledby="title"><div class="universe" aria-hidden="true">
+   <div class="star-field"></div><div class="galaxy" data-galaxy></div>
+  </div>
+  <div class="hero-copy"><div class="kicker"><span></span> 项目导航图</div><h1 id="title">WS <span>系列项目</span></h1>
+  <small id="snapshot"></small></div>
+
+  <div class="status-console"><div id="state-track" aria-hidden="true"></div><section id="stats" class="stats" aria-label="按项目状态筛选"><span class="stat-cursor" aria-hidden="true"></span></section></div>
+ </section>
+</div>
+ <section class="workspace" aria-label="项目浏览">
+ <div class="section-head"><div><h2 id="directory-title">项目图谱</h2></div><div id="views" class="switch" aria-label="显示方式"><button data-view="atlas" aria-pressed="true"><span aria-hidden="true">⌘</span> 图谱</button><button data-view="board" aria-pressed="false"><span aria-hidden="true">▦</span> 看板</button><button data-view="list" aria-pressed="false"><span aria-hidden="true">☰</span> 清单</button><button data-view="relations" aria-pressed="false"><span aria-hidden="true">⇄</span> 关系</button></div></div>
+ <div id="filters" class="filters">
+ <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="搜索项目、标签或任务" aria-label="搜索项目、标签或任务"></label>
+ <label class="select"><span>类型</span><select id="category"><option value="">全部</option></select></label>
+ <label class="select"><span>状态</span><select id="phase"><option value="">全部</option></select></label>
+ <label class="select"><span>排序</span><select id="sort"><option value="number">编号</option><option value="priority">优先级</option><option value="name">名称</option></select></label>
+ <button id="reset" class="quiet">清空筛选</button></div>
+ <div class="directory-meta"><div id="result" class="result" aria-live="polite">正在加载项目数据…</div><div id="active-filters" aria-label="当前筛选"></div></div>
+ <div id="desk"><div id="content"></div><aside id="inspector" aria-label="项目详情" hidden><div id="editor-body"></div></aside></div>
+ </section>
+ <aside id="pulse" hidden class="pulse" aria-label="当前推进">
+   <div class="pulse-top"><div><h2>待办速览</h2></div><span class="pulse-signal" aria-hidden="true"></span></div>
+   <div id="pulse-body"><p class="muted">正在读取工作项快照。</p><a class="route-link" href="./progress.html">查看开发进程 <span aria-hidden="true">↗</span></a></div>
+ </aside>
+</div><section id="work-page" class="work-page" hidden></section>
+</main>
+<footer class="wrap footer"><span>WS 系列项目看板</span><span>显示仓库中已保存的版本，不代表生产站点健康状态。</span></footer>
+<dialog id="jump-dialog" aria-labelledby="jump-title">
+ <div class="palette-top"><h2 id="jump-title">快速跳转</h2><button id="jump-close" class="quiet" type="button" aria-label="关闭快速跳转">Esc</button></div>
+ <label class="search palette-search"><span aria-hidden="true">⌕</span><input id="jump-input" type="search" aria-label="搜索项目或页面" placeholder="输入项目名称或编号"></label>
+ <div id="jump-results" aria-label="匹配结果"></div><div class="palette-hint"><kbd>↑</kbd> <kbd>↓</kbd> 选择 <kbd>Enter</kbd> 打开</div>
+ </dialog>
+ <div id="notice" role="status" aria-live="polite"></div>
+<noscript>请启用 JavaScript 查看项目看板。</noscript>
+</body>
+</html>
