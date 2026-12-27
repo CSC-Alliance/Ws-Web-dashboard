@@ -1,0 +1,382 @@
+{
+  "version": 1,
+  "updated": "2026-12-25",
+  "projects": [
+    {
+      "id": "ws-web",
+      "number": 1,
+      "name": "Ws-Web",
+      "category": "site",
+      "status": "active",
+      "summary": "覆盖精确赛道、历史赛事、跨榜定位与玩家档案，支持自选成绩生成动态分享图。",
+      "tags": [
+        "榜单",
+        "搜索",
+        "投稿"
+      ],
+      "priority": "",
+      "focus": "",
+      "next": "",
+      "updated": "",
+      "links": [],
+      "tasks": []
+    },
+    {
+      "id": "ws-web-upload",
+      "number": 2,
+      "name": "Ws-Web-upload",
+      "category": "tool",
+      "status": "active",
+      "summary": "维护现行与归档成绩，核对永久身份、跨榜关联及特殊挑战来源。",
+      "tags": [
+        "桌面工具",
+        "榜单"
+      ],
+      "priority": "",
+      "focus": "",
+      "next": "",
+      "updated": "",
+      "links": [],
+      "tasks": []
+    },
+    {
+      "id": "ws-web-3d-tilesets",
+      "number": 3,
+      "name": "Ws-Web-3d-tilesets",
+      "category": "site",
+      "status": "active",
+      "summary": "提供三维地图、仲裁排期与订阅、裂罅模拟、配卡模拟和配置分享。",
+      "tags": [
+        "地图",
+        "仲裁",
+        "裂罅"
+      ],
+      "priority": "",
+      "focus": "",
+      "next": "",
+      "updated": "",
+      "links": [],
+      "tasks": []
+    },
+    {
+      "id": "ws-web-eelog",
+      "number": 4,
+      "name": "Ws-Web-eelog",
+      "category": "tool",
+      "status": "active",
+      "summary": "在浏览器内分析 Warframe EE.log，提供仲裁、中断、夜灵等玩法的报告和复盘。",
+      "tags": [
+        "日志",
+        "复盘"
+      ],
+      "priority": "",
+      "focus": "",
+      "next": "",
+      "updated": "",
+      "links": [],
+      "tasks": []
+    },
+    {
+      "id": "ws-web-item",
+      "number": 5,
+      "name": "Ws-Web-item",
+      "category": "site",
+      "status": "active",
+      "summary": "整合物品检索、掉落溯源、浮印大全、获取规划与裂罅拍卖对比。",
+      "tags": [
+        "物品",
+        "掉落",
+        "市场"
+      ],
+      "priority": "",
+      "focus": "",
+      "next": "",
+      "updated": "",
+      "links": [],
+      "tasks": []
+    },
+    {
+      "id": "ws-web-wiki",
+      "number": 6,
+      "name": "Ws-Web-wiki",
+      "category": "knowledge",
+      "status": "active",
+      "summary": "独立迭代的双语游戏知识库，整理条目、出处、术语及中文摘要。",
+      "tags": [
+        "双语",
+        "知识库"
+      ],
+      "priority": "",
+      "focus": "",
+      "next": "",
+      "updated": "",
+      "links": [],
+      "tasks": []
+    },
+    {
+      "id": "ws-web-core",
+      "number": 7,
+      "name": "Ws-Web-core",
+      "category": "infra",
+      "status": "active",
+      "summary": "私有运维与数据生产支撑，维护共享脚本、固定数据输入、网关和任务触发器。",
+      "tags": [
+        "运维",
+        "网关"
+      ],
+      "priority": "",
+      "focus": "",
+      "next": "",
+      "updated": "",
+      "links": [],
+      "tasks": []
+    },
+    {
+      "id": "ws-web-assets",
+      "number": 8,
+      "name": "Ws-Web-assets",
+      "category": "infra",
+      "status": "active",
+      "summary": "公共数据生产与发布仓，负责物品目录、掉落索引、词库等共享产物。",
+      "tags": [
+        "共享产物",
+        "发布"
+      ],
+      "priority": "",
+      "focus": "",
+      "next": "",
+      "updated": "",
+      "links": [],
+      "tasks": []
+    },
+    {
+      "id": "ws-web-relic",
+      "number": 9,
+      "name": "Ws-Web-relic",
+      "category": "site",
+      "status": "active",
+      "summary": "按遗物或奖励反查来源，对照六项奖励、价格样本及出入库历史。",
+      "tags": [
+        "遗物",
+        "出入库"
+      ],
+      "priority": "",
+      "focus": "",
+      "next": "",
+      "updated": "",
+      "links": [],
+      "tasks": []
+    },
+    {
+      "id": "ws-web-relic-data",
+      "number": 10,
+      "name": "Ws-Web-relic-data",
+      "category": "infra",
+      "status": "active",
+      "summary": "生产和发布遗物目录、奖励、价格及生命周期数据，供遗物站读取。",
+      "tags": [
+        "遗物",
+        "数据"
+      ],
+      "priority": "",
+      "focus": "",
+      "next": "",
+      "updated": "",
+      "links": [],
+      "tasks": []
+    },
+    {
+      "id": "ws-web-map",
+      "number": 11,
+      "name": "Ws-Web-map",
+      "category": "site",
+      "status": "active",
+      "summary": "游戏地点的交互平面地图，展示点位和开放地图周期，支持点位收藏。",
+      "tags": [
+        "平面地图",
+        "周期"
+      ],
+      "priority": "",
+      "focus": "",
+      "next": "",
+      "updated": "",
+      "links": [],
+      "tasks": []
+    },
+    {
+      "id": "ws-web-price",
+      "number": 13,
+      "name": "Ws-Web-price",
+      "category": "site",
+      "status": "active",
+      "summary": "展示市场行情、历史价格与趋势预测，支持多周期对照和移动端查询。",
+      "tags": [
+        "价格",
+        "历史"
+      ],
+      "priority": "",
+      "focus": "",
+      "next": "",
+      "updated": "",
+      "links": [],
+      "tasks": []
+    },
+    {
+      "id": "ws-web-price-data",
+      "number": 14,
+      "name": "Ws-Web-price-data",
+      "category": "infra",
+      "status": "active",
+      "summary": "采集市场快照，聚合历史日均价，区分部分采样与完整报价基准。",
+      "tags": [
+        "价格",
+        "采集"
+      ],
+      "priority": "",
+      "focus": "",
+      "next": "",
+      "updated": "",
+      "links": [],
+      "tasks": []
+    },
+    {
+      "id": "ws-web-world",
+      "number": 15,
+      "name": "Ws-Web-world",
+      "category": "site",
+      "status": "active",
+      "summary": "展示 Warframe 世界状态和站内横幅。",
+      "tags": [
+        "世界状态"
+      ],
+      "priority": "",
+      "focus": "",
+      "next": "",
+      "updated": "",
+      "links": [],
+      "tasks": []
+    },
+    {
+      "id": "ws-web-dmg",
+      "number": 16,
+      "name": "Ws-Web-dmg",
+      "category": "tool",
+      "status": "paused",
+      "summary": "Warframe 伤害精算项目。二十一亿数量级的计算过程中，最高可接受200以内的游戏内外误差值。",
+      "tags": [
+        "伤害计算"
+      ],
+      "priority": "",
+      "focus": "",
+      "next": "",
+      "updated": "2026-12-19",
+      "links": [],
+      "tasks": []
+    },
+    {
+      "id": "wetrade",
+      "number": 17,
+      "name": "WeTrade",
+      "category": "tool",
+      "status": "planning",
+      "summary": "规划中的桌面交易工具，拟支持多账号隔离、个人普通订单、拍卖及好评回评。",
+      "tags": [
+        "桌面工具",
+        "市场"
+      ],
+      "priority": "",
+      "focus": "",
+      "next": "",
+      "updated": "",
+      "links": [],
+      "tasks": []
+    },
+    {
+      "id": "ws-web-verifyeelog",
+      "number": 18,
+      "name": "Ws-Web-verifyeelog",
+      "category": "tool",
+      "status": "paused",
+      "summary": "独立核验 EE.log 的来源与完整性，对照可信原件或参考指纹；与 EELOG 玩法分析分开。",
+      "tags": [
+        "日志",
+        "核验"
+      ],
+      "priority": "",
+      "focus": "",
+      "next": "",
+      "updated": "",
+      "links": [],
+      "tasks": []
+    },
+    {
+      "id": "ws-web-profile",
+      "number": 19,
+      "name": "Ws-Web-profile",
+      "category": "tool",
+      "status": "paused",
+      "summary": "读取 Warframe 库存导出，展示物品、战绩、声望等玩家档案。",
+      "tags": [
+        "档案",
+        "库存"
+      ],
+      "priority": "",
+      "focus": "",
+      "next": "",
+      "updated": "",
+      "links": [],
+      "tasks": []
+    }
+  ],
+  "relations": [
+    {
+      "id": "link-1",
+      "from": "ws-web-assets",
+      "to": "ws-web-item",
+      "state": "live",
+      "label": "发布物品目录与掉落索引"
+    },
+    {
+      "id": "link-2",
+      "from": "ws-web-relic-data",
+      "to": "ws-web-relic",
+      "state": "live",
+      "label": "提供遗物奖励、历史和价格数据"
+    },
+    {
+      "id": "link-3",
+      "from": "ws-web-price-data",
+      "to": "ws-web-price",
+      "state": "live",
+      "label": "提供市场均价和累计历史"
+    },
+    {
+      "id": "link-4",
+      "from": "ws-web-price-data",
+      "to": "ws-web-item",
+      "state": "live",
+      "label": "提供物品市场均价"
+    },
+    {
+      "id": "link-5",
+      "from": "ws-web-core",
+      "to": "ws-web-assets",
+      "state": "live",
+      "label": "提供固定版本的处理脚本"
+    },
+    {
+      "id": "link-6",
+      "from": "ws-web-upload",
+      "to": "ws-web",
+      "state": "live",
+      "label": "维护绑定主站仓库中的榜单成绩"
+    },
+    {
+      "id": "link-7",
+      "from": "ws-web-wiki",
+      "to": "ws-web-item",
+      "state": "planned",
+      "label": "未来可提供 Wiki 摘要；尚未接入"
+    }
+  ]
+}
