@@ -90,7 +90,7 @@ export async function handleMemory(req,res,{origin,send,err,body}){
   const registry=JSON.parse(await readFile(projectCatalog,"utf8")), projects=new Set(registry.entries.filter(p=>p.scope==="managed_application").map(p=>p.id));
   const original=new Map(JSON.parse(old).items.map(r=>[r.id,r.project]));
   if(data?.items instanceof Array && data.items.some(r=>original.has(r?.id)&&original.get(r.id)!==r.project))return err(res,409,"已有 ID 不能更改所属项目");
-  let text;try{text=JSON.stringify(validWork(data,projects),null,2)+"\n";}catch(e){return err(res,400,e.message);}
+  let text;try{text=JSON.stringify({...JSON.parse(old),...validWork(data,projects)},null,2)+"\n";}catch(e){return err(res,400,e.message);}
   const temp=work+".dashboard-"+randomUUID()+".tmp";
   try{await writeFile(temp,text,{flag:"wx"});if(hash(await readFile(work))!==hash(old))return err(res,409,"协作区已有外部改动，当前草稿未覆盖。");await rename(temp,work);}finally{await unlink(temp).catch(()=>{});}
   return send(res,200,text,{ETag:hash(text)});

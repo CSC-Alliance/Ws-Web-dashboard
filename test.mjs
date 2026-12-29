@@ -42,7 +42,7 @@ test("本地写入可读回，冲突、非同源和仓外路径受阻",async t=>
   await mkdir(collab,{recursive:true});await mkdir(join(mem,"registry"));
   await writeFile(join(mem,"registry","projects.json"),JSON.stringify({entries:JSON.parse(await readFile(join(temp,"docs/data/projects.json"),"utf8")).projects.map(p=>({...p,development_state:p.status,scope:"managed_application"}))}));
   const ledger=join(collab,"work-items.json");
-  await writeFile(ledger,JSON.stringify({version:1,items:[]}));
+  await writeFile(ledger,JSON.stringify({version:1,items:[],future:{owner:"kept"}}));
   const child=spawn(process.execPath,[join(temp,"server.mjs")],{env:{...process.env,WS_DASHBOARD_PORT:String(port),WS_MEMORY_ROOT:mem},stdio:["ignore","pipe","pipe"]});childState.child=child;
   await new Promise((ok,no)=>{
     const timer=setTimeout(()=>no(new Error("Server startup timed out")),6000);
@@ -78,6 +78,7 @@ test("本地写入可读回，冲突、非同源和仓外路径受阻",async t=>
   assert.equal((await saveWork([first],revision)).status,409);
   await (await import("node:fs/promises")).rmdir(join(collab,".write-lock"));
   const accepted=await saveWork([first],revision);assert.equal(accepted.status,200);
+  assert.deepEqual(JSON.parse(await readFile(ledger,"utf8")).future,{owner:"kept"});
   assert.deepEqual(JSON.parse(await readFile(ledger,"utf8")).items,[first]);
   await writeFile(ledger,JSON.stringify({version:1,items:[{...first,state:"doing"}]}));
   assert.equal((await saveWork([first],accepted.headers.get("etag"))).status,409);
